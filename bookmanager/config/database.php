@@ -1,20 +1,20 @@
 <?php
-// Credenciales LOCALES (Laragon). En InfinityFree cambia estos 4 valores
-// por los de tu panel (MySQL Databases).
+// Lee las variables de entorno (Railway); si no existen, usa los valores de Laragon.
 class Database
 {
-    private string $host   = 'localhost';
-    private string $dbname = 'dblibreria';
-    private string $user   = 'root';
-    private string $pass   = '';
-
     public function getConnection(): PDO
     {
+        $host   = getenv('MYSQLHOST') ?: 'localhost';
+        $port   = getenv('MYSQLPORT') ?: '3306';
+        $dbname = getenv('MYSQLDATABASE') ?: 'dblibreria';
+        $user   = getenv('MYSQLUSER') ?: 'root';
+        $pass   = getenv('MYSQLPASSWORD') ?: '';
+
         try {
             return new PDO(
-                "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4",
-                $this->user,
-                $this->pass,
+                "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
+                $user,
+                $pass,
                 [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
