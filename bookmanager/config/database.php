@@ -8,7 +8,7 @@ class Database
         $port   = getenv('MYSQLPORT') ?: '3306';
         $dbname = getenv('MYSQLDATABASE') ?: 'dblibreria';
         $user   = getenv('MYSQLUSER') ?: 'root';
-        $pass   = getenv('MYSQLPASSWORD') ?: '';
+        $pass   = getenv('MYSQLPASSWORD') ?: '1234';
 
         try {
             return new PDO(
