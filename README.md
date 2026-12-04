@@ -48,39 +48,3 @@ bookmanager/
 | `publicadores` | Editoriales | `id_pub` (4 caracteres) |
 | `tiendas` | Tiendas | `id_tienda` (hasta 4 caracteres) |
 | `titulos` | Libros | `id_titulo` (hasta 6 caracteres) |
-
-`titulos.id_pub` es una clave foránea hacia `publicadores`. El script SQL incluye datos de ejemplo. Las editoriales no se administran desde la aplicación.
-
-## Instalación local (Laragon)
-
-1. Clona el repositorio:
-
-   ```bash
-   git clone https://github.com/CarlosPerezGonzalez/bookmanager.git
-   ```
-
-2. Copia la carpeta interna `bookmanager/` a `C:\laragon\www\`.
-3. Inicia Apache y MySQL desde Laragon.
-4. Crea una base de datos llamada `dblibreria` e importa `database/dblibreria.sql`. El script no crea la base de datos.
-5. Revisa las credenciales en `config/database.php`. Por defecto usa `localhost`, usuario `root` y contraseña vacía. Si el archivo no existe, copia `config/database.example.php` como `config/database.php`.
-6. Abre `http://localhost/bookmanager`.
-
-## Despliegue (InfinityFree)
-
-1. Crea una base de datos desde **MySQL Databases** e importa `database/dblibreria.sql` con phpMyAdmin.
-2. En `config/database.php`, cambia el host, el nombre de la base de datos, el usuario y la contraseña.
-3. Sube el contenido de la carpeta `bookmanager/` a `htdocs`.
-
-No subas las credenciales de producción al repositorio.
-
-## Limitaciones
-
-- No hay inicio de sesión: cualquiera con acceso a la URL puede modificar los datos.
-- Los formularios no tienen protección CSRF.
-- Algunos mensajes de error muestran detalles internos de la base de datos.
-
-Antes de usarlo con datos reales conviene resolver estos puntos.
-
-## Créditos
-
-La interfaz usa [SB Admin](https://github.com/StartBootstrap/startbootstrap-sb-admin) de Start Bootstrap, con licencia MIT.
